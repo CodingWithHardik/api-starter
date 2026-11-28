@@ -1,0 +1,29 @@
+{
+  "name": "backend-api-template",
+  "description": "A backend api template",
+  "keywords": [
+    "backend",
+    "bun",
+    "template"
+  ],
+  "version": "0.0.1",
+  "author": {
+    "name": "Hardik Gupta",
+    "email": "hardikgupta2232@gmail.com",
+    "url": "https://github.com/CodingWithHardik"
+  },
+  "main": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "check": "bun check",
+    "test": "bun test --check",
+    "dev": "NODE_ENV=development bun --watch src/index.ts",
+    "start": "NODE_ENV=production bun --check src/index.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}
