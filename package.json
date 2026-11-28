@@ -12,6 +12,14 @@
     "email": "hardikgupta2232@gmail.com",
     "url": "https://github.com/CodingWithHardik"
   },
+  "homepage": "https://github.com/CodingWithHardik/api-starter#readme",
+  "bugs": {
+    "url": "https://github.com/CodingWithHardik/api-starter/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodingWithHardik/api-starter.git"
+  },
   "main": "src/index.ts",
   "type": "module",
   "scripts": {
