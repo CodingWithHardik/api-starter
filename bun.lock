@@ -5,7 +5,7 @@
     "": {
       "name": "backend",
       "devDependencies": {
-        "@types/bun": "latest",
+        "@types/bun": "latest"
       },
       "peerDependencies": {
         "typescript": "^7"
