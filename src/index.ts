@@ -1,4 +1,10 @@
+import { app } from "./app";
+import { env } from "./config/env.config";
 import { logger } from "./config/logger";
+
+app.listen(env.PORT, ({ hostname, port }) => {
+    logger.info(`Server is running at http://${hostname}:${port}`)
+})
 
 let shuttingDown = false;
 
@@ -15,6 +21,7 @@ const gracefulShutdown = async (signal: string) => {
     timeout.unref?.();
 
     try {
+        await app.stop();
         process.exit(0);
     } catch (error) {
         logger.error(error);
@@ -29,7 +36,6 @@ process.on("uncaughtException", (error) => {
     logger.error(error)
     process.exit(1)
 })
-
 
 process.on("unhandledRejection", (error) => {
     logger.error(error)
