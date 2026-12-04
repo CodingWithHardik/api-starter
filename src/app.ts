@@ -19,6 +19,8 @@ app.use(helmet({
 }));
 app.use(backendInstance);
 app.use(requestLogger);
+app.use(globalErrorHandler)
 
 import { backendInstance } from "./middleware/backend-instance.middleware";
 import { requestLogger } from "./middleware/request-logger.middleware";
+import { globalErrorHandler } from "./middleware/error.middleware";
