@@ -1,7 +1,22 @@
 import Elysia from "elysia";
+import { helmet } from "elysia-helmet";
+import { env } from "./config/env.config";
 
 export const app = new Elysia();
 
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      scriptSrc: ["'self'", "https://cdn.jsdelivr.net", "'unsafe-inline'"],
+      styleSrc: ["'self'", "https://cdn.jsdelivr.net", "'unsafe-inline'"],
+      connectSrc: ["'self'"],
+      imgSrc: ["'self'", "data:", "https:"],
+      workerSrc: ["'self'", "blob:"],
+      upgradeInsecureRequests: env.NODE_ENV === "production" ? [] : null,
+    }
+  },
+  hsts: env.NODE_ENV === "production", 
+}));
 app.use(backendInstance);
 app.use(requestLogger);
 
