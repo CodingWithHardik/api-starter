@@ -26,7 +26,14 @@
     "check": "bun check",
     "test": "bun test --check",
     "dev": "NODE_ENV=development bun --watch src/index.ts",
-    "start": "NODE_ENV=production bun --check src/index.ts"
+    "start": "NODE_ENV=production bun --check src/index.ts",
+    "contract:emit": "prisma contract emit",
+    "db:emit": "prisma contract emit",
+    "db:plan": "prisma contract emit && prisma migration plan",
+    "db:migrate": "prisma db migrate",
+    "db:init": "prisma db init",
+    "postinstall": "prisma contract emit",
+    "prebuild": "prisma contract emit"
   },
   "devDependencies": {
     "@types/bun": "latest",
