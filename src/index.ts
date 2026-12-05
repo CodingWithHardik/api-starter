@@ -1,6 +1,8 @@
 import { app } from "./app";
 import { env } from "./config/env.config";
 import { logger } from "./config/logger";
+import prisma from "@/lib/prisma";
+import redis from "@/lib/redis";
 
 app.listen(env.PORT, ({ hostname, port }) => {
     logger.info(`Server is running at http://${hostname}:${port}`)
@@ -22,6 +24,10 @@ const gracefulShutdown = async (signal: string) => {
 
     try {
         await app.stop();
+        await prisma.close();
+        logger.info("Database disconnected")
+        await redis.quit();
+        logger.info("Redis disconnected")
         process.exit(0);
     } catch (error) {
         logger.error(error);
