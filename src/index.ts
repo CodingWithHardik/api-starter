@@ -1,6 +1,6 @@
 import { app } from "./app";
-import { env } from "./config/env.config";
-import { logger } from "./config/logger";
+import { env } from "@/config/env.config";
+import { logger } from "@/config/logger";
 import prisma from "@/lib/prisma";
 import redis from "@/lib/redis";
 

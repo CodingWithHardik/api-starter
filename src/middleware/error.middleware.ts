@@ -1,6 +1,6 @@
 import { Elysia } from "elysia";
-import { env } from "../config/env.config";
-import { logger } from "../config/logger";
+import { env } from "@/config/env.config";
+import { logger } from "@/config/logger";
 
 
 export class AppError extends Error {

@@ -1,6 +1,6 @@
 import Elysia from "elysia";
 import { helmet } from "elysia-helmet";
-import { env } from "./config/env.config";
+import { env } from "@/config/env.config";
 
 export const app = new Elysia();
 

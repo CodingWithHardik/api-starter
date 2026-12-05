@@ -1,6 +1,6 @@
 import { Redis } from "ioredis";
-import { env } from "../config/env.config";
-import { logger } from "../config/logger";
+import { env } from "@/config/env.config";
+import { logger } from "@/config/logger";
 
 export const redisConnection = {
     host: env.REDIS_HOST,
