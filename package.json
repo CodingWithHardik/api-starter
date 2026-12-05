@@ -53,6 +53,7 @@
     "dotenv": "^18.0.10",
     "elysia": "^1.4.32",
     "elysia-helmet": "^3.1.0",
+    "ioredis": "^6.1.1",
     "pg": "^8.23.1",
     "pino": "^10.4.0",
     "temporal-polyfill": "^1.0.8",
