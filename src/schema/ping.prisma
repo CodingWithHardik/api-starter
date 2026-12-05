@@ -1,0 +1,7 @@
+// use prisma-8
+
+model ping {
+    id Int @id @default(autoincrement())
+    message String @default("pong")
+    createdAt DateTime @default(now())
+}
