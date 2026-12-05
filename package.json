@@ -29,16 +29,26 @@
     "start": "NODE_ENV=production bun --check src/index.ts"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/node": "latest",
+    "prisma": "^8.0.0-rc.40"
   },
   "peerDependencies": {
     "typescript": "^7"
   },
   "dependencies": {
+    "@prisma/orm-family-sql": "8.0.0-rc.28",
+    "@prisma/orm-framework": "8.0.0-rc.28",
+    "@prisma/orm-postgres": "8.0.0-rc.28",
+    "@prisma/orm-target-postgres": "8.0.0-rc.28",
+    "@prisma/orm-toolchain": "8.0.0-rc.28",
+    "@types/pg": "^8.20.0",
     "dotenv": "^18.0.10",
     "elysia": "^1.4.32",
     "elysia-helmet": "^3.1.0",
+    "pg": "^8.23.1",
     "pino": "^10.4.0",
+    "temporal-polyfill": "^1.0.8",
     "zod": "^4.6.7"
   }
 }
