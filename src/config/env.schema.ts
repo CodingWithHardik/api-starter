@@ -4,6 +4,7 @@ export const envSchema = z.object({
     NODE_ENV: z.enum(["production", "testing", "development"]),
     PORT: z.coerce.number().default(3000),
     HOSTNAME: z.string().default("localhost"),
+    FRONTEND_URL: z.url(),
     DOCS_URL: z.url(),
     DATABASE_URL: z.string().trim(),
     REDIS_HOST: z.string().default("localhost"),

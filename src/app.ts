@@ -1,6 +1,7 @@
 import Elysia from "elysia";
 import { helmet } from "elysia-helmet";
 import { env } from "@/config/env.config";
+import { cors } from "@elysia/cors";
 
 export const app = new Elysia();
 
@@ -19,7 +20,12 @@ app.use(helmet({
 }));
 app.use(backendInstance);
 app.use(requestLogger);
-
+app.use(
+  cors({
+    origin: env.FRONTEND_URL,
+    credentials: true,
+  }),
+);
 app.use(globalErrorHandler);
 
 const healthController = new HealthController();
@@ -37,4 +43,4 @@ import { HealthController } from "@/module/health-check/health.controller";
 import { globalRateLimiter } from "@/middleware/rate-limit/global-rate-limit.middleware";
 import { versionManager } from "./plugins/version.manager";
 
-app.use(versionManager)
+app.use(versionManager);
