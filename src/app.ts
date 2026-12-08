@@ -28,7 +28,10 @@ app.get("/live", healthController.live);
 app.get("/ready", healthController.ready);
 app.get("/health", healthController.health);
 
+app.use(globalRateLimiter);
+
 import { backendInstance } from "@/middleware/backend-instance.middleware";
 import { requestLogger } from "@/middleware/request-logger.middleware";
 import { globalErrorHandler } from "@/middleware/error.middleware";
 import { HealthController } from "@/module/health-check/health.controller";
+import { globalRateLimiter } from "@/middleware/rate-limit/global-rate-limit.middleware"

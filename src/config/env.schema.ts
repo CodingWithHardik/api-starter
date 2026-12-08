@@ -9,6 +9,8 @@ export const envSchema = z.object({
     REDIS_PORT: z.coerce.number().default(6379),
     REDIS_USERNAME: z.string().optional(),
     REDIS_PASSWORD: z.string().optional(),
+    GLOBAL_RATE_LIMIT_WINDOW: z.coerce.number().default(1),
+    GLOBAL_RATE_LIMIT_SIZE: z.coerce.number().default(1000),
 })
 
 export type Env = z.infer<typeof envSchema>;
