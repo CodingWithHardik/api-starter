@@ -34,4 +34,7 @@ import { backendInstance } from "@/middleware/backend-instance.middleware";
 import { requestLogger } from "@/middleware/request-logger.middleware";
 import { globalErrorHandler } from "@/middleware/error.middleware";
 import { HealthController } from "@/module/health-check/health.controller";
-import { globalRateLimiter } from "@/middleware/rate-limit/global-rate-limit.middleware"
+import { globalRateLimiter } from "@/middleware/rate-limit/global-rate-limit.middleware";
+import { versionManager } from "./plugins/version.manager";
+
+app.use(versionManager)
