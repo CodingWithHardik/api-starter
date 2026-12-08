@@ -20,13 +20,13 @@ app.use(helmet({
 app.use(backendInstance);
 app.use(requestLogger);
 
+app.use(globalErrorHandler);
+
 const healthController = new HealthController();
 
 app.get("/live", healthController.live);
 app.get("/ready", healthController.ready);
 app.get("/health", healthController.health);
-
-app.use(globalErrorHandler)
 
 import { backendInstance } from "@/middleware/backend-instance.middleware";
 import { requestLogger } from "@/middleware/request-logger.middleware";
